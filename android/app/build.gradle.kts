@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.example.student_hub"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // ndk removed
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
