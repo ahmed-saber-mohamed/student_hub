@@ -1,17 +1,46 @@
-# student_hub
+# Student Hub
 
-A new Flutter project.
+A Flutter app that brings a student's campus life into one place: courses, course details, and live campus announcements.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- 4 screens with go_router navigation and a route guard (Home is not reachable without login)
+- Login form with validation using Form, TextFormField and GlobalKey<FormState>
+- Courses grid with a details screen, data passed between screens
+- Live announcements from a REST API with loading, error and empty states plus retry
+- Session persistence with shared_preferences
+- Light and dark themes built from a single ThemeData
+- Custom app logo registered as an asset
 
-A few resources to get you started if this is your first Flutter project:
+## Screens
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. Welcome
+2. Login
+3. Home (courses + announcements)
+4. Course details
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Packages used
+
+- go_router: navigation and route guard
+- flutter_riverpod: state management
+- dio: HTTP client
+- shared_preferences: local storage
+
+## Project structure
+
+    lib/
+      models/
+      providers/
+      router/
+      screens/
+      services/
+      theme/
+
+## Getting started
+
+    flutter pub get
+    flutter run -d chrome
+
+## Author
+
+Ahmed Saber Mohamed
