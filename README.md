@@ -36,8 +36,11 @@ A Flutter app that brings a student's campus life into one place: courses, cours
       services/
       theme/
 
-      ## Screenshots
+      
+## Screenshots
 
+
+      
 <img width="1920" height="1029" alt="Screenshot (6) - Copy - Copy" src="https://github.com/user-attachments/assets/c60c1317-ed79-4e61-b894-b51d3cd7590a" />
 <img width="1920" height="1017" alt="Screenshot (5)" src="https://github.com/user-attachments/assets/384595db-28a9-4bfb-89d5-6369706fa6da" />
 <img width="1920" height="1027" alt="Screenshot (4)" src="https://github.com/user-attachments/assets/1bf3eab4-537e-4a71-8cda-7c31d5f44886" />
