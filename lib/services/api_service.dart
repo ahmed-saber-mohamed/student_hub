@@ -19,27 +19,43 @@ class ApiService {
 
   Future<List<Announcement>> fetchAnnouncements() async {
     try {
-      final response = await _dio.get<List<dynamic>>(
-        'https://jsonplaceholder.typicode.com/posts',
-        queryParameters: {'_limit': 5},
-      );
-
-      final data = response.data ?? [];
-      return data
-          .map((item) => Announcement.fromJson(item as Map<String, dynamic>))
-          .toList();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.sendTimeout ||
-          e.type == DioExceptionType.receiveTimeout) {
-        throw Exception('Connection timed out, please try again');
-      } else if (e.type == DioExceptionType.connectionError) {
-        throw Exception('No internet connection');
-      } else if (e.type == DioExceptionType.badResponse) {
-        throw Exception('Server error, please try again later');
+      return await _fetchFrom('https://dummyjson.com/posts');
+    } on DioException catch (first) {
+      try {
+        return await _fetchFrom('https://jsonplaceholder.typicode.com/posts');
+      } on DioException {
+        throw Exception(_errorText(first));
       }
-      throw Exception('Something went wrong');
     }
+  }
+
+  Future<List<Announcement>> _fetchFrom(String url) async {
+    final response = await _dio.get<dynamic>(
+      url,
+      queryParameters: {'limit': 5},
+    );
+
+    final raw = response.data;
+    final List<dynamic> items = raw is List
+        ? raw
+        : ((raw as Map<String, dynamic>)['posts'] as List<dynamic>);
+
+    return items
+        .map((item) => Announcement.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  String _errorText(DioException e) {
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout) {
+      return 'Connection timed out, please try again';
+    } else if (e.type == DioExceptionType.connectionError) {
+      return 'No internet connection';
+    } else if (e.type == DioExceptionType.badResponse) {
+      return 'Server error, please try again later';
+    }
+    return 'Something went wrong';
   }
 }
 
